@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include "util_string.h"
 
+//test
 
 int length(char* arg1){
     int l = 0;
@@ -69,9 +70,6 @@ bool stcopy(char ch[], char buff[], int size_buff){ // copie la chaine ch dans b
 
 
 
-
-
-
 int toInt(char* arg6){
     int rslt = 0;
     for(int i = 0; arg6[i] != '\0'; i++){
@@ -83,4 +81,30 @@ int toInt(char* arg6){
         }
     }
     return rslt;
+}
+
+void scanLine(char* buffer, int size){ // Capturer une saisie
+    //on va utiliser getchar() pour lire char par char
+    //-> jusqu'au caractère '\n' (touche entrer) <==> fin de saisie
+    //-> on va extraire au maximum (size-1) caractèer (on laisse la place pour le 0 final dans buffer)
+    int pos=0; //position d'écriture du prochain caractèere dans le buffer
+    //on doit boucler sur getchar() pour capture chaque caractère et le placer dans buffer[pos]
+    //ensuite on augmente pos de 1
+    // -> on continue jusqu'à ce que getchar() returne '\n'
+    // ==> bouche while !!!
+    char letter;
+    while(pos<(size-1)){ //
+        letter = getchar(); // lecture du prochain caractère
+        if(letter =='\n') break;  // fin de capture
+            buffer[pos] = letter;
+            pos ++; //position suivante
+    }
+
+    buffer[pos]=0; // ou ='\0' c'est la même chose
+
+    //ICI : si on rempli le buffer (pos == size-1 ici), il reste des caractères potentiel  dans le tampon clavier
+    // ==> ces caractères sont tous ceux écrit jusqu'à ce que l'utilisateur tape sur Entrer
+    // ==> ces caractères ne doivent pas perturber les prochaines extractions !!!
+    // ==> on doit donc purger le tampon clavier :
+    while(letter!='\n') letter = getchar();
 }
